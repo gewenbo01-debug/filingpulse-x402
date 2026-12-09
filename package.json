@@ -1,0 +1,32 @@
+{
+  "name": "filingpulse-x402",
+  "version": "1.0.0",
+  "description": "Real-time SEC EDGAR XBRL Financial KPIs, Form 4 Insider Trading Clusters & GLEIF LEI Corporate KYB Intelligence API, $29 Quant/KYB Kit ZIP, CLI/stdio MCP & $0.02 Base USDC x402 Oracle.",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "filingpulse": "./bin/cli.mjs",
+    "filingpulse-x402": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/verify.mjs"
+  },
+  "keywords": [
+    "sec-edgar",
+    "xbrl",
+    "gleif-lei",
+    "kyb",
+    "insider-trading",
+    "form-4",
+    "financial-data",
+    "mcp",
+    "x402",
+    "base-usdc"
+  ],
+  "author": "GeWenbo (gewenbo.eth)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

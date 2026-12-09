@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gewenbo01-debug/filingpulse-x402",
+  "description": "Live SEC EDGAR XBRL financials, Form 4 insider signals, and GLEIF LEI KYB screening over MCP & x402.",
+  "repository": {
+    "url": "https://github.com/gewenbo01-debug/filingpulse-x402",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "websiteUrl": "https://filingpulse.psyverse.fun",
+  "icons": [
+    {
+      "src": "https://filingpulse.psyverse.fun/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["64x64"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://filingpulse.psyverse.fun/mcp"
+    }
+  ]
+}
