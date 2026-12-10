@@ -132,11 +132,31 @@ export async function verifyAndSettleX402({
     return { ok: false, status: 402, reason: meta.parseError ? "invalid_payment_header" : "missing_payment" };
   }
 
-  const paymentRequirements = buildPaymentRequirements({ amountAtomic, resourceUrl, description });
+  const requirements = buildPaymentRequirements({ amountAtomic, resourceUrl, description });
   const payload = extracted.payload;
+  const version = Number(payload?.x402Version || extracted.version || 2);
+  const normalizedPayload =
+    version === 2 && payload && typeof payload === "object" && !payload.accepted
+      ? { ...payload, x402Version: 2, accepted: requirements }
+      : payload;
+  const paymentRequirements =
+    version === 1
+      ? {
+          scheme: "exact",
+          network: "base",
+          maxAmountRequired: String(amountAtomic),
+          resource: resourceUrl,
+          description,
+          mimeType: "application/json",
+          payTo: PAY_TO_ADDRESS,
+          maxTimeoutSeconds: 120,
+          asset: BASE_USDC_ADDRESS,
+          extra: { name: "USD Coin", version: "2" },
+        }
+      : requirements;
   const body = {
-    x402Version: payload?.x402Version || extracted.version,
-    paymentPayload: payload,
+    x402Version: version,
+    paymentPayload: normalizedPayload,
     paymentRequirements,
   };
 
