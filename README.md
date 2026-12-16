@@ -1,4 +1,6 @@
 # FilingPulse x402 · Live SEC EDGAR & GLEIF Corporate KYB Oracle
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gewenbo01-debug-filingpulse-x402-d183bb53/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gewenbo01-debug-filingpulse-x402-d183bb53)
+
 
 Real-time U.S. SEC EDGAR (`submissions` + ASC 606-safe XBRL `companyfacts`), Form 4/144 insider disposition cluster velocity, and GLEIF LEI corporate KYB screening over REST, Streamable HTTP / `stdio` MCP, and Base USDC x402 (`$0.02/dossier`), plus the `$29` 8-file EDGAR + KYB Quant Kit ZIP.
 
